@@ -15,6 +15,7 @@ from aabot.pagination.view import create_content_button, to_content, BaseContain
 from aabot.utils import api
 from aabot.utils.assets import CHARACTER_THUMBNAIL, SKILL_THUMBNAIL
 from aabot.utils.emoji import to_emoji
+from aabot.utils.error import BotAPIError
 from aabot.utils.utils import base_param_text, battle_param_text, character_title, possessive_form
 from common import enums, schemas, timezones
 from common.database import SessionAA
@@ -424,11 +425,15 @@ async def character_arcana_ui(char_id: int, language: enums.LanguageOptions, cs:
     if not released:
         return BaseContainer('Arcana data is unavailable for unreleased characters.')
 
-    arcana_resp = await api.fetch_api(
-        api.ARCANA_PATH.format(char_id=char_id),
-        query_params={'language': language},
-        response_model=list[schemas.Arcana]
-    )
+    try:
+        arcana_resp = await api.fetch_api(
+            api.ARCANA_PATH.format(char_id=char_id),
+            query_params={'language': language},
+            response_model=list[schemas.Arcana]
+        )
+    except BotAPIError:  # chars with no arcana
+        return BaseContainer('Arcana data not found for this character.')
+    
     arcana_data = arcana_resp.data
     name = await api.fetch_name(char_id, language)
 
