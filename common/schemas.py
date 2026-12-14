@@ -337,6 +337,7 @@ class GachaPickupBanners(APIBaseModel):
     iosg: list[GachaPickup]
     chosen: list[GachaChosenGroup]
     eminence: list[GachaEminenceGroup]
+    cinder: list[GachaPickup]
     
 class GachaBanner(APIBaseModel):
     # TODO for actual banners. (GachaCase/GachaCaseUI + char ids)

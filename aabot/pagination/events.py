@@ -80,7 +80,7 @@ async def gacha_banner_ui(language: LanguageOptions, character: int = None):
         response_model=schemas.GachaPickupBanners,
         query_params=query_params
     )
-    gacha_data = gacha_resp.data
+    gacha_data: schemas.GachaPickupBanners = gacha_resp.data
     
     if not any([gacha_data.fleeting, gacha_data.chosen, gacha_data.eminence, gacha_data.ioc, gacha_data.iosg]):
         container.find_item(TEMP_TEXT).content = f'No gacha banner data found.'
@@ -105,6 +105,14 @@ async def gacha_banner_ui(language: LanguageOptions, character: int = None):
             ).add_item(
                 ui.TextDisplay(f'{await to_emoji(session, "fleeting")} __**Chosen Prayer of The Fleeting**__')
             ).add_item(ui.TextDisplay(await generate_chosen_banner_text(gacha_data.chosen, session, language)))
+            
+        # Cinder field (select_list_type == 6)
+        if gacha_data.cinder:
+            container.add_item(
+                ui.Separator()
+            ).add_item(
+                ui.TextDisplay(f'{await to_emoji(session, "cinder_tix")} __**Prayer of The Glowing Cinders**__')
+            ).add_item(ui.TextDisplay(await generate_banner_text(gacha_data.cinder, session, language)))
 
         # Eminence field (select_list_type == 5)
         if gacha_data.eminence:

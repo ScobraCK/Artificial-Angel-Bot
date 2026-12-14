@@ -63,6 +63,7 @@ async def get_gacha(md: MasterData, char_id: int|None=None, is_active=True, incl
     iosg_list = []
     chosen_list = []
     eminence_list = []
+    cinder_list = []
     
     run_counter = RunCounter()
     eminence_data = []  # defer parsing until IoSG has been parsed for correct run counts
@@ -116,6 +117,18 @@ async def get_gacha(md: MasterData, char_id: int|None=None, is_active=True, incl
                 )
                 filter_append_gacha(chosen_list, chosen_group, char_id, is_active, include_future)
                 
+            if banner['GachaSelectListType'] == GachaType.Cinder:  # 6
+                ui_data = gachacaseui_lookup[banner['GachaCaseUiId']]
+                char = int(ui_data['PickUpCharacterId'])
+                run = parse_run(banner['StartTimeFixJST'], banner['EndTimeFixJST'])
+                run_count = run_counter.get_run_count(char, run)
+                gacha = schemas.GachaPickup(
+                    **banner,
+                    char_id=char,
+                    run_count=run_count
+                )
+                filter_append_gacha(cinder_list, gacha, char_id, is_active, include_future)
+
             # Chosen Eminence banner
             elif banner['GachaSelectListType'] == GachaType.Eminence:
                 eminence_data.append(banner)  # defer
@@ -190,5 +203,6 @@ async def get_gacha(md: MasterData, char_id: int|None=None, is_active=True, incl
         ioc=ioc_list,
         iosg=iosg_list,
         chosen=chosen_list,
-        eminence=eminence_list
+        eminence=eminence_list,
+        cinder=cinder_list
     )

@@ -95,6 +95,7 @@ emoji_list = {
     'fleeting': 'Item_0112',
     'fleeting_s': 'Item_0112_S',
     'eminence': 'Item_0217',
+    'cinder_tix': 'Item_0280',
     # stats (rune)
     'sta': 'SPH_1003',
     'mag': 'SPH_0303',
