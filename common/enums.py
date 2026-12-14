@@ -47,6 +47,7 @@ class Element(IntEnum):
     Amber = 4
     Radiance = 5
     Chaos = 6
+    Cinder = 7
 
 class ParameterCategory(StrEnum):
     Base = 'Base'

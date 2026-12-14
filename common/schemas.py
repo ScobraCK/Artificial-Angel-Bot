@@ -737,6 +737,7 @@ class CommonStrings(BaseModel):
         4: '[ElementTypeYellow]',
         5: '[ElementTypeLight]',
         6: '[ElementTypeDark]',
+        7: '[ElementTypeStar]'
     })
     equip_type: dict[enums.EquipSlot, str] = Field({
         1: '[EquipmentSlotTypeWeapon]',

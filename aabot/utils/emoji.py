@@ -113,6 +113,7 @@ emoji_list = {
     'amber': 'element_4',
     'radiance': 'element_5',
     'chaos': 'element_6',
+    'cinder': 'element_7',
     # rarity diamond
     'd': 'diamond_N',
     'c': 'diamond_N',
