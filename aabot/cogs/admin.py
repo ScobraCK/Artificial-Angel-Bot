@@ -75,6 +75,7 @@ class AdminCommands(commands.Cog, name='Admin Commands'):
         await interaction.response.defer()
         await api.fetch(f'{api.API_BASE_PATH}{api.UPDATE_STR_PATH}', params={'key': self.bot.api_key}, timeout=60)
         await interaction.followup.send('Successfully updated strings.')
+        self.bot.common_strings = await api.fetch_common_strings()
 
     @app_commands.command()
     async def updatechars(
