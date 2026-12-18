@@ -57,6 +57,8 @@ async def generate_chosen_banner_text(chosen_list: list[schemas.GachaChosenGroup
 async def gacha_banner_ui(language: LanguageOptions, character: int = None):
     TEMP_TEXT = 1
     container = BaseContainer()
+    containers = []
+    
     if character:
         query_params = {
             'char_id': character,
@@ -123,6 +125,12 @@ async def gacha_banner_ui(language: LanguageOptions, character: int = None):
             # ).add_item(
             #     ui.Separator()
             ).add_item(ui.TextDisplay(await generate_chosen_banner_text(gacha_data.eminence, session, language)))
+            
+        # page 2
+        if not character:
+            container.add_version(gacha_resp.version)
+            containers.append(container)
+            container = BaseContainer().add_item(ui.TextDisplay('### Gacha Banners'))
 
         # IoC field (select_list_type == 2)
         if gacha_data.ioc:
@@ -144,6 +152,7 @@ async def gacha_banner_ui(language: LanguageOptions, character: int = None):
             #     ui.Separator()
             ).add_item(ui.TextDisplay(await generate_banner_text(gacha_data.iosg, session, language)))
 
+
     # add additional information for character gacha history
     if character:
         if gacha_data.iosg:
@@ -153,4 +162,6 @@ async def gacha_banner_ui(language: LanguageOptions, character: int = None):
         container.find_item(TEMP_TEXT).content = f'**Total runs:** {max_run}'
 
     container.add_version(gacha_resp.version)
-    return container
+    containers.append(container)
+    
+    return containers if len(containers) > 1 else containers[0]
